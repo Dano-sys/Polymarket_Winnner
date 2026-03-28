@@ -1,0 +1,29 @@
+# Example systemd unit: run the bot on startup and keep it running.
+# Copy to systemd and enable:
+#   sudo cp polymarket-bot.service.example /etc/systemd/system/polymarket-bot.service
+#   sudo nano /etc/systemd/system/polymarket-bot.service   # set User= and WorkingDirectory=
+#   sudo systemctl daemon-reload && sudo systemctl enable polymarket-bot && sudo systemctl start polymarket-bot
+#
+# Or run in user session (no sudo):
+#   mkdir -p ~/.config/systemd/user && cp polymarket-bot.service.example ~/.config/systemd/user/polymarket-bot.service
+#   systemctl --user daemon-reload && systemctl --user enable polymarket-bot && systemctl --user start polymarket-bot
+
+[Unit]
+Description=Polymarket bot (scan → signals → risk → execute)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/path/to/Polymarket_Winnner
+EnvironmentFile=/path/to/Polymarket_Winnner/.env
+ExecStart=/usr/bin/python3 run_bot.py --live
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=polymarket-bot
+
+[Install]
+WantedBy=multi-user.target

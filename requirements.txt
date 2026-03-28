@@ -1,0 +1,15 @@
+# Core (scan_markets + paper bot)
+requests>=2.28.0
+
+# WebSocket order book cache (--ws = faster scans, copy-bot style)
+websocket-client>=1.6.0
+
+# Load .env (POLYMARKET_*)
+python-dotenv>=1.0.0
+
+# Live execution (copy-bot style: gasless create_and_post_order)
+py-clob-client>=0.19.0
+
+# Optional: pma historical data (POLYMARKET_PMA_DATA_DIR)
+pandas>=2.0.0
+pyarrow>=14.0.0

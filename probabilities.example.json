@@ -1,0 +1,4 @@
+{
+  "comment": "Copy to probabilities.json and add your p (0-1) per token_id or condition_id. Only markets with a key here are traded by EV+Kelly.",
+  "EXAMPLE_TOKEN_ID_OR_CONDITION_ID": 0.55
+}

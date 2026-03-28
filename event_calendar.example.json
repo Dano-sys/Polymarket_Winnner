@@ -1,0 +1,4 @@
+{
+  "comment": "Copy to event_calendar.json. Keys: condition_id or token_id. Values: resolution datetime (ISO). Used by event_calendar strategy.",
+  "EXAMPLE_CONDITION_ID": "2026-11-05T23:59:00Z"
+}

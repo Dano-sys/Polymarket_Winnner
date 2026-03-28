@@ -1,0 +1,15 @@
+.DS_Store
+.env
+!.env.example
+env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+.pytest_cache/
+.mypy_cache/
+calibration_log.jsonl
+memories.json
+price_history.json
+probabilities.json
